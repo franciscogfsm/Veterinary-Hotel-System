@@ -1,91 +1,51 @@
 <div align="center">
 
+<img src="docs/assets/banner.svg" width="820" alt="Veterinary Hotel: animals, keepers, vets, habitats and vaccines">
+
 # Veterinary Hotel System
 
-A terminal app for running a veterinary hotel. Object-Oriented Programming, IST.
+**Run a veterinary hotel from your terminal.**
 
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java">
-<img src="https://img.shields.io/badge/Makefile-427819?style=flat&logo=gnu&logoColor=white" alt="Makefile">
-<img src="https://img.shields.io/badge/Built_at-IST-009DE0?style=flat" alt="Built at">
+Animals, keepers, vets, habitats and vaccines, with seasons that change<br>
+and a satisfaction score for everyone in the hotel. Object-oriented Java, end to end.
+
+[![Stars](https://img.shields.io/github/stars/franciscogfsm/Veterinary-Hotel-System?style=flat&color=E3B341)](https://github.com/franciscogfsm/Veterinary-Hotel-System/stargazers)
+[![Licence](https://img.shields.io/github/license/franciscogfsm/Veterinary-Hotel-System?style=flat&label=licence&color=A42E2B)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/franciscogfsm/Veterinary-Hotel-System?style=flat&label=updated&color=2EA043)](https://github.com/franciscogfsm/Veterinary-Hotel-System/commits)
+[![Top language](https://img.shields.io/github/languages/top/franciscogfsm/Veterinary-Hotel-System?style=flat&color=0969DA)](https://github.com/franciscogfsm/Veterinary-Hotel-System)
+[![Built at IST](https://img.shields.io/badge/built%20at-T%C3%A9cnico%20Lisboa-009DE0?style=flat)](https://tecnico.ulisboa.pt)
+
+<sub>Programação com Objetos · Instituto Superior Técnico · The interface is in Portuguese</sub>
 
 </div>
 
-<br>
+## What you can do
 
-**Object-Oriented Programming Project**
-A terminal-based Veterinary Hotel Management System written in Java.
+- **Save and load.** Create, open and save the hotel's state to a file.
+- **Seasons.** Advance the season and watch habitats and satisfaction change.
+- **Animals.** Register them, move them between habitats and follow their health.
+- **Staff.** Keepers look after habitats, vets give vaccines; each has their own satisfaction.
+- **Habitats.** Create them, plant trees, set how each species feels about them.
+- **Vaccines.** Stock, applications, and a warning when a vaccine is wrong for a species.
+- **Reports.** Vaccination history per animal and per vet, and the hotel's global satisfaction.
 
-## Overview
+## Run it
 
-This application allows users to manage a Veterinary Hotel, handling animals, employees, habitats, vaccines, and more. It is a text-based system designed for an Object-Oriented Programming course and is fully implemented in Java with a modular architecture.
-
-> The interface and internal documentation are in Portuguese.
-
-## Features
-
-* **File Management** – Create, open, and save hotel state files.
-* **Season Management** – Advance the current season in the simulation.
-* **Global Satisfaction** – Calculate and display overall guest (animal) satisfaction.
-* **Animal Management** – Add, update, and manage animal information.
-* **Employee Management** – Manage hotel staff including handlers and veterinarians.
-* **Habitat Management** – Create and organize habitats for animals.
-* **Vaccine Management** – Manage vaccine stock and applications.
-* **Consultations** – View reports of vaccinations and animal care history.
-* **Search Functionality** – Search through animals, staff, and habitats.
-
-## Main Menu Example
-
-Main Menu
-1 - New File
-2 - Open File
-3 - Save File
-4 - Next Season
-5 - Calculate Global Satisfaction
-6 - Manage Animals
-7 - Manage Employees
-8 - Manage Habitats
-9 - Manage Vaccines
-10 - Search
-0 - Exit
-
-Choose an option:
-
+```bash
+make
+export CLASSPATH=$PWD/po-uilib/po-uilib.jar:$PWD/hva-core/hva-core.jar:$PWD/hva-app/hva-app.jar
+java hva.app.App
+```
 
 ## Architecture
 
-### Modules
+| Module | What it holds |
+| --- | --- |
+| [`hva-core`](hva-core) | The domain: hotel, animals, species, employees, habitats, vaccines and the rules between them |
+| [`hva-app`](hva-app) | The terminal menus and commands |
+| [`po-uilib`](po-uilib) | The course's UI library |
+| [`uml`](uml) | The initial class diagram (a starting point, not the final design) |
 
-* **`hva-app`** – Terminal interface; handles user interactions and menu flow.
-* **`hva-core`** – Core logic; handles creation, search, and business rules.
-* **`po-uilib`** – External library for UI support; required for running the application.
+## Licence
 
-## UML Design
-
-Includes an initial **UML design** outlining class structures and relationships.
-> It serves as a base and does **not** fully reflect the final system.
-
-## Getting Started
-
-### Compilation
-
-Use `make` to compile the project:
-```bash
-make
-```
-Set the Classpath
-Set your CLASSPATH with the correct paths (replace /path_to_the_directory accordingly):
-```
-export CLASSPATH=/path_to_the_directory/po-uilib/po-uilib.jar:/path_to_the_directory/hva-core/hva-core.jar:/path_to_the_directory/hva-app/hva-app.jar
-```
-Run the App
-```Bash
-java hva.app.App
-```
-Requirements
-To run the application, you must install the po-uilib library in the REPO also.
-```
-zypper install po-uilib
-```
-Project Summary
-
-This project showcases fundamental object-oriented design principles applied to a real-world scenario: managing a veterinary hotel. It includes modularization, file I/O, state management, and a menu-based terminal UI.
+[MIT](LICENSE) © Francisco Martins. `po-uilib` belongs to the course and keeps its own terms.
